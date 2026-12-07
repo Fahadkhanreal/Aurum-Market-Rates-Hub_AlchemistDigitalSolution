@@ -2,7 +2,7 @@
 
 **Live Financial & Market Rates Hub for Pakistan and Global Markets** — a full-stack Next.js (App Router) + TypeScript + Tailwind CSS + Supabase (PostgreSQL) platform featuring an automated multi-source ETL pipeline, CORS-enabled REST API, Reuters/Bloomberg-style embeddable ticker widget (`/widget/ticker`), interactive calculators, and a protected 8-page Admin Console (`/admin`).
 
-> **Live Deployment:** `https://YOUR-DOMAIN.vercel.app` *(Update after deploying to Vercel)*
+> **Live Deployment:** https://frontend-lupf.vercel.app
 
 ---
 
@@ -107,7 +107,7 @@ All public `GET` routes include `Access-Control-Allow-Origin: *` and `Cache-Cont
 ```html
 <!-- Dark Theme -->
 <iframe
-  src="https://YOUR-DOMAIN.vercel.app/widget/ticker?theme=dark"
+  src="https://frontend-lupf.vercel.app/widget/ticker?theme=dark"
   width="100%" height="48"
   style="border:0" loading="lazy"
   title="Live market rates ticker">
@@ -115,7 +115,7 @@ All public `GET` routes include `Access-Control-Allow-Origin: *` and `Cache-Cont
 
 <!-- Light Theme -->
 <iframe
-  src="https://YOUR-DOMAIN.vercel.app/widget/ticker?theme=light"
+  src="https://frontend-lupf.vercel.app/widget/ticker?theme=light"
   width="100%" height="48"
   style="border:0" loading="lazy"
   title="Live market rates ticker">
@@ -142,4 +142,8 @@ All public `GET` routes include `Access-Control-Allow-Origin: *` and `Cache-Cont
    - Push to a public GitHub repo ending with `_AlchemistDigitalSolution`.
    - Set **Root Directory** to `frontend` in Vercel and add all env vars (set `NEXT_PUBLIC_SITE_URL` to your Vercel URL).
    - Add `SITE_URL` and `CRON_SECRET` in GitHub **Settings → Secrets → Actions** for automated 15-minute syncs (`.github/workflows/sync.yml`).
-6. **Admin Login:** Create a user in Supabase **Authentication → Users** matching `ADMIN_EMAILS`, then sign in at `/admin/login`.
+6. **Admin Login (Demo / Evaluator Access):**
+   - **URL:** `https://frontend-lupf.vercel.app/admin/login`
+   - **Email:** `admin@aurum.pk`
+   - **Password:** `AurumAdmin123!`
+   - *(To add more admins, create a user in Supabase **Authentication → Users** and include their email in `ADMIN_EMAILS`.)*
