@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+:root,
+html.dark {
+  --bg: #0A0C10;
+  --bg2: #0E1117;
+  --card: #11141B;
+  --cardbg: #11141B;
+  --tx: #F4F1EA;
+  --mu: #A3A9B8;
+  --gd: #E2B857;
+  --gf: #E2B857;
+  --ongd: #1A1405;
+  --g: 226 184 87;
+  --w: 255 255 255;
+  --hero-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  --up: #34D399;
+  --dn: #F87171;
+  --am: #FBBF24;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --sh: none;
+  --hero-bg: radial-gradient(120% 120% at 100% 0%, rgba(226, 184, 87, 0.16), rgba(226, 184, 87, 0) 55%), #11141B;
+  --hero-border: rgba(226, 184, 87, 0.28);
+  --tint-subtle: rgba(255, 255, 255, 0.03);
+  --gold-tint: rgba(226, 184, 87, 0.14);
+  --up-tint: rgba(52, 211, 153, 0.14);
+  --dn-tint: rgba(248, 113, 113, 0.16);
+  --am-tint: rgba(251, 191, 36, 0.16);
+  --tabbar-bg: rgba(14, 17, 23, 0.96);
+  --input-bg: rgba(255, 255, 255, 0.04);
+}
+
+html.light {
+  --bg: #F4F1EA;
+  --bg2: #ECE7DA;
+  --card: #FFFFFF;
+  --cardbg: linear-gradient(180deg, #FFFFFF 0%, #FBF5E4 100%);
+  --tx: #17130A;
+  --mu: #5B6070;
+  --gd: #8A5E06;
+  --gf: #E3B23C;
+  --ongd: #1A1405;
+  --g: 138 94 6;
+  --w: 0 0 0;
+  --hero-shadow: 0 20px 50px rgba(138, 94, 6, 0.12);
+  --up: #0E9F6E;
+  --dn: #DC2626;
+  --am: #92610A;
+  --border: rgba(23, 19, 10, 0.08);
+  --border-strong: rgba(23, 19, 10, 0.16);
+  --sh: 0 1px 2px rgba(23, 19, 10, 0.05), 0 12px 32px rgba(23, 19, 10, 0.08);
+  --hero-bg: linear-gradient(145deg, #FFFBEF 0%, #F8E7B0 55%, #EBC766 100%);
+  --hero-border: rgba(190, 136, 20, 0.55);
+  --tint-subtle: rgba(23, 19, 10, 0.04);
+  --gold-tint: rgba(227, 178, 60, 0.18);
+  --up-tint: rgba(11, 122, 85, 0.14);
+  --dn-tint: rgba(180, 35, 24, 0.16);
+  --am-tint: rgba(146, 97, 10, 0.16);
+  --tabbar-bg: rgba(255, 255, 255, 0.96);
+  --input-bg: #FFFFFF;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-mono: SFMono-Regular, Menlo, Consolas, ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--tx);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+}
+
+.font-mono-code {
+  font-family: SFMono-Regular, Menlo, Consolas, ui-monospace, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visible focus ring (2px gold, 2px offset) */
+:focus-visible {
+  outline: 2px solid var(--gd);
+  outline-offset: 2px;
+}
+
+/* Pulsing dot animation */
+@keyframes aurum-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.38;
+    transform: scale(0.88);
+  }
+}
+
+/* Smooth price tick transition */
+@keyframes aurum-tick {
+  0% {
+    opacity: 0.65;
+    transform: translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-aurum-tick {
+  animation: aurum-tick 0.35s ease-out;
+}
+
+.animate-aurum-pulse {
+  animation: aurum-pulse 1.8s ease-in-out infinite;
+}
+
+/* Ticker marquee animation */
+@keyframes aurum-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-aurum-marquee {
+  display: flex;
+  width: max-content;
+  animation: aurum-marquee 48s linear infinite;
+}
+
+.animate-aurum-marquee-fast {
+  display: flex;
+  width: max-content;
+  animation: aurum-marquee 40s linear infinite;
+}
+
+@media (max-width: 767px) {
+  .animate-aurum-marquee {
+    animation-duration: 40s;
+  }
+}
+
+.marquee-wrapper:hover .animate-aurum-marquee,
+.marquee-wrapper:hover .animate-aurum-marquee-fast {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurum-pulse,
+  .animate-aurum-tick {
+    animation: none;
+  }
+  .animate-aurum-marquee,
+  .animate-aurum-marquee-fast {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Reusable surface helpers */
+.aurum-card {
+  background: var(--cardbg);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), var(--sh);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aurum-card:hover {
+  border-color: var(--hero-border);
+}
+
+html.dark .aurum-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0.008) 100%), var(--card);
+}
+
+.aurum-hero-card {
+  background: var(--hero-bg);
+  border: 1px solid var(--hero-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 20px 50px rgba(0, 0, 0, 0.28), var(--sh);
+}
+
+html.light .aurum-hero-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), var(--sh);
+}

@@ -1,0 +1,30 @@
+name: Aurum Market Rates Sync
+
+on:
+  schedule:
+    # Fast assets every 15 minutes
+    - cron: "*/15 * * * *"
+    # Daily local rates (Sarafa & Fuel) at 09:00 PKT (04:00 UTC)
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "Sync scope (fast, daily, all)"
+        required: true
+        default: "all"
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Aurum Sync Endpoint
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            SCOPE="${{ github.event.inputs.scope }}"
+          elif [ "${{ github.event.schedule }}" = "0 4 * * *" ]; then
+            SCOPE="daily"
+          else
+            SCOPE="fast"
+          fi
+          curl --fail-with-body -X POST "${{ secrets.SITE_URL }}/api/cron/sync?scope=${SCOPE}" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
