@@ -26,5 +26,7 @@ jobs:
           else
             SCOPE="fast"
           fi
-          curl --fail-with-body -X POST "${{ secrets.SITE_URL }}/api/cron/sync?scope=${SCOPE}" \
+          BASE_URL="${{ secrets.SITE_URL }}"
+          BASE_URL="${BASE_URL%/}"
+          curl --fail-with-body -sS -X POST "${BASE_URL}/api/cron/sync?scope=${SCOPE}" \
             -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"

@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { CORS_HEADERS, corsOptionsResponse, jsonError } from "@/lib/api-headers";
 import { getAuthenticatedAdmin } from "@/lib/auth/admin";
@@ -45,6 +46,9 @@ async function handleSync(req: Request) {
   const feed = feedParam && VALID_JOBS.includes(feedParam) ? feedParam : null;
 
   const results = await runSyncScope(supabase, scope, feed);
+
+  revalidatePath("/");
+  revalidatePath("/gold");
 
   if (admin) {
     await supabase.from("audit_log").insert({
